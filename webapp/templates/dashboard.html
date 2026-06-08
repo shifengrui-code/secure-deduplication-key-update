@@ -1,0 +1,177 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="zh">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8" />-->
+<!--    <title>个人主页</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--    <h1>个人主页</h1>-->
+
+<!--    {% with messages = get_flashed_messages() %}-->
+<!--      {% if messages %}-->
+<!--        <ul>-->
+<!--          {% for message in messages %}-->
+<!--            <li>{{ message }}</li>-->
+<!--          {% endfor %}-->
+<!--        </ul>-->
+<!--      {% endif %}-->
+<!--    {% endwith %}-->
+
+<!--    <p>欢迎你，{{ username }}</p >-->
+
+<!--    <h2>上传文件</h2>-->
+<!--    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">-->
+<!--        <input type="file" name="file">-->
+<!--        <button type="submit">上传</button>-->
+<!--    </form>-->
+
+<!--    <h2>我的文件</h2>-->
+<!--    <ul>-->
+<!--        {% for f in files %}-->
+<!--            <li>-->
+<!--                文件名：{{ f.filename }}-->
+<!--                | 大小：{{ f.filesize }} bytes-->
+<!--                | 状态：{{ f.status }}-->
+<!--                | 对象ID：{{ f.object_id }}-->
+<!--                | <a href="{{url_for('download', file_id=f.id) }}">下载</a >-->
+<!--            </li>-->
+<!--        {% endfor %}-->
+<!--    </ul>-->
+
+<!--    <p><a href=" 'logout') }}">退出登录</a ></p >-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Cloud Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Secure Cloud</h2>
+        <a href="{{ url_for('dashboard') }}">仪表盘</a>
+        <a href="{{ url_for('dashboard') }}">我的文件</a>
+        <a href="{{ url_for('logs') }}">操作日志</a>
+        <a href="{{ url_for('settings') }}">系统设置</a>
+        <a href="{{ url_for('logout') }}">退出登录</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h1>欢迎，{{ username }}</h1>
+            <p>支持加密存储、文件恢复与密文去重的云存储原型系统</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="cards">
+            <div class="card">
+                <p>总上传文件</p>
+                <h2>{{ total_files }}</h2>
+            </div>
+            <div class="card">
+                <p>实际存储对象</p>
+                <h2>{{ unique_objects }}</h2>
+            </div>
+            <div class="card">
+                <p>去重命中</p>
+                <h2>{{ duplicate_files }}</h2>
+            </div>
+            {% if setting.show_saved_space %}
+            <div class="card">
+                <p>节省空间</p>
+                <h2>{{ saved_space }} B</h2>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="panel">
+            <h2>上传文件</h2>
+            <form class="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+                <input type="file" name="file">
+                <button type="submit">上传并加密</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>我的文件</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>文件名</th>
+                        <th>大小</th>
+                        <th>存储状态</th>
+                        <th>去重状态</th>
+                        <th>对象ID</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in files %}
+                    <tr>
+                        <td>{{ f.filename }}</td>
+                        <td>{{ f.filesize }} bytes</td>
+                        <td>
+                            {% if f.status == "deduplicated" %}
+                                <span class="badge badge-warning">复用对象</span>
+                            {% else %}
+                                <span class="badge badge-success">已加密</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if f.dedup_status == "duplicate" %}
+                                 <span class="badge badge-info">去重命中</span>
+
+                                {% if setting.show_dedup_source and f.ref_file_id %}
+                                    <div class="dedup-source">
+                                        复用文件记录 #{{ f.ref_file_id }}
+                                    </div>
+                                {% endif %}
+                            {% else %}
+                                <span class="badge badge-primary">原始存储</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="object-id">
+                            {% if f.object_id %}
+                                {% if setting.show_object_id %}
+                                    {{ f.object_id }}
+                                {% else %}
+                                    {{ f.object_id[:16] }}...
+                                {% endif %}
+                            {% else %}
+        -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a class="btn-link" href="{{ url_for('download', file_id=f.id) }}">下载</a>
+                            <form action="{{ url_for('delete_file', file_id=f.id) }}"
+                                  method="post"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('确定要删除这个文件记录吗？');">
+                            <button type="submit" class="btn-danger">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">暂无文件，请先上传。</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

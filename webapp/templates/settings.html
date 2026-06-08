@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>系统设置 - Secure Cloud</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Secure Cloud</h2>
+        <a href="{{ url_for('dashboard') }}">仪表盘</a>
+        <a href="{{ url_for('dashboard') }}">我的文件</a>
+        <a href="{{ url_for('logs') }}">操作日志</a>
+        <a href="{{ url_for('settings') }}">系统设置</a>
+        <a href="{{ url_for('logout') }}">退出登录</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h1>系统设置</h1>
+            <p>配置文件显示方式、去重信息展示和操作日志策略</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="panel">
+            <h2>显示设置</h2>
+
+            <form method="post" class="settings-form">
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" name="show_object_id"
+                               {% if setting.show_object_id %}checked{% endif %}>
+                        显示完整对象ID
+                    </label>
+                    <p>关闭后，文件列表中只显示对象ID的前16位，避免页面过长。</p>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" name="show_dedup_source"
+                               {% if setting.show_dedup_source %}checked{% endif %}>
+                        显示去重来源信息
+                    </label>
+                    <p>开启后，重复文件会显示其复用的原始文件记录编号。</p>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" name="show_saved_space"
+                               {% if setting.show_saved_space %}checked{% endif %}>
+                        显示节省空间统计
+                    </label>
+                    <p>开启后，仪表盘显示由于去重机制节省的存储空间。</p>
+                </div>
+
+                <h2>日志设置</h2>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" name="enable_upload_log"
+                               {% if setting.enable_upload_log %}checked{% endif %}>
+                        记录上传日志
+                    </label>
+                    <p>记录普通文件上传与加密存储行为。</p>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" name="enable_dedup_log"
+                               {% if setting.enable_dedup_log %}checked{% endif %}>
+                        记录去重命中日志
+                    </label>
+                    <p>记录重复文件检测、对象复用等去重相关行为。</p>
+                </div>
+
+                <button type="submit">保存设置</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

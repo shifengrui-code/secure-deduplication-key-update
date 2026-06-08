@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>操作日志 - Secure Cloud</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Secure Cloud</h2>
+        <a href="{{ url_for('dashboard') }}">仪表盘</a>
+        <a href="{{ url_for('dashboard') }}">我的文件</a>
+        <a href="{{ url_for('logs') }}">操作日志</a>
+        <a href="{{ url_for('settings') }}">系统设置</a>
+        <a href="{{ url_for('logout') }}">退出登录</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h1>操作日志</h1>
+            <p>记录文件上传、去重命中、下载等关键系统行为</p>
+        </header>
+
+        <section class="panel">
+            <h2>最近操作</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>操作类型</th>
+                        <th>详细信息</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+                        <td>
+                            {% if log.action == "去重命中" %}
+                                <span class="badge badge-info">{{ log.action }}</span>
+                            {% elif log.action == "文件上传" %}
+                                <span class="badge badge-success">{{ log.action }}</span>
+                            {% elif log.action == "文件下载" %}
+                                <span class="badge badge-primary">{{ log.action }}</span>
+                            {% else %}
+                                <span class="badge badge-warning">{{ log.action }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ log.detail }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">暂无操作日志。</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

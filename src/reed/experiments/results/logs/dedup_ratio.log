@@ -1,0 +1,10 @@
+[2026-03-13 20:03:57] === Dedup ratio experiment started ===
+[2026-03-13 20:03:57] Running dataset: duplicate
+[2026-03-13 20:03:59] Result for duplicate: logical_size=655360, physical_size=65624, dedup_ratio=9.98659, space_saving_rate=0.899866
+[2026-03-13 20:03:59] Running dataset: partial_overlap
+[2026-03-13 20:04:00] Result for partial_overlap: logical_size=655360, physical_size=656240, dedup_ratio=0.998659, space_saving_rate=-0.001343
+[2026-03-13 20:04:00] Running dataset: random
+[2026-03-13 20:04:02] Result for random: logical_size=655360, physical_size=656240, dedup_ratio=0.998659, space_saving_rate=-0.001343
+[2026-03-13 20:04:02] CSV saved to: results\csv\dedup_ratio.csv
+[2026-03-13 20:04:02] Figure saved to: results\figures\dedup_ratio.png
+[2026-03-13 20:04:02] === Dedup ratio experiment finished ===

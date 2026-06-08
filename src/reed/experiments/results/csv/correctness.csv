@@ -1,0 +1,6 @@
+file_name,file_size,upload_ok,recover_ok,repeat_upload_ok,repeat_recover_ok,key_update_ok,recover_after_update_ok,old_state_blocked,upload_time_ms,repeat_upload_time_ms,update_time_ms
+case_1_1KB.bin,1024,True,True,True,True,True,True,True,9.388,8.212,12.898
+case_2_4KB.bin,4096,True,True,True,True,True,True,True,14.208,14.401,26.632
+case_3_16KB.bin,16384,True,True,True,True,True,True,True,42.478,42.212,72.827
+case_4_64KB.bin,65536,True,True,True,True,True,True,True,151.149,153.132,270.267
+case_5_256KB.bin,262144,True,True,True,True,True,True,True,600.618,596.717,1047.914

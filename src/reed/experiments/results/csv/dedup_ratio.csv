@@ -1,0 +1,4 @@
+dataset_name,logical_size,physical_size,dedup_ratio,space_saving_rate
+duplicate,655360,65624,9.98659,0.899866
+partial_overlap,655360,656240,0.998659,-0.001343
+random,655360,656240,0.998659,-0.001343

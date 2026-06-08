@@ -1,0 +1,7 @@
+file_name,file_size,update_ok,scdd_total_update_time_ms,scdd_state_rebuild_time_ms,scdd_state_resplit_time_ms,scdd_gathered_reenc_time_ms,scdd_writeback_time_ms,scdd_gathered_plain_bytes,scdd_gathered_enc_bytes,scdd_remainder_bytes,naive_total_update_time_ms,naive_reenc_time_ms,naive_reenc_bytes,naive_writeback_bytes
+case_1_1KB.bin,1024,True,12.367,2.232,2.495,0.014,3.673,64,64,1016,2.609,0.011,1024,1080
+case_2_4KB.bin,4096,True,24.399,7.37,8.754,0.02,4.258,64,64,4088,9.277,0.017,4096,4152
+case_3_16KB.bin,16384,True,69.606,27.126,33.29,0.031,4.479,64,64,16376,36.655,0.029,16384,16440
+case_4_64KB.bin,65536,True,258.164,111.269,137.328,0.043,4.793,64,64,65528,146.29,0.038,65536,65592
+case_5_256KB.bin,262144,True,1005.594,447.798,545.297,0.078,5.722,64,64,262136,582.798,0.076,262144,262200
+case_6_1MB.bin,1048576,True,4053.858,1835.99,2193.521,0.085,11.223,64,64,1048568,2339.957,0.122,1048576,1048632

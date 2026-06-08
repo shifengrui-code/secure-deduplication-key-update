@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8" />
+    <title>加密数据去重云存储系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            color: #111827;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(37, 99, 235, 0.12) 0, transparent 28%),
+                radial-gradient(circle at 85% 20%, rgba(96, 165, 250, 0.18) 0, transparent 26%),
+                linear-gradient(135deg, #eef4ff 0%, #ffffff 60%, #f8fbff 100%);
+        }
+
+        .nav {
+            width: 100%;
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .nav-links a {
+            margin-left: 16px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-links .primary {
+            padding: 10px 18px;
+            border-radius: 999px;
+            color: #ffffff;
+            background: #2563eb;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+        }
+
+        .hero {
+        width: 92vw;
+            max-width: 1500px;
+            min-height: 72vh;
+            margin: 40px auto 0;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 70px;
+            align-items: center;
+            }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 46px;
+            line-height: 1.22;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            margin-top: 22px;
+            color: #4b5563;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        .actions {
+            margin-top: 34px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid #e5e7eb;
+            border-radius: 28px;
+            box-shadow: 0 24px 70px rgba(30, 64, 175, 0.13);
+            padding: 42px;
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .flow {
+            display: grid;
+            gap: 14px;
+        }
+
+        .flow-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 18px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+        }
+
+        .num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .flow-item strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .flow-item span {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .features {
+            max-width: 1180px;
+            margin: 70px auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            padding: 24px;
+            border-radius: 22px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+        }
+
+        .feature-card h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                margin-top: 30px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="logo">Secure Dedup System</div>
+        <nav class="nav-links">
+            <a href=" {{ url_for('register') }}">注册</a >
+            <a class="primary" href="{{ url_for('login') }}">登录</a >
+        </nav>
+    </header>
+
+    <main class="hero">
+        <section>
+            <div class="tag">Encrypted Cloud Storage Prototype</div>
+            <h1>支持密钥更新的<br>加密数据去重系统</h1>
+            <p>
+                本系统用于验证面向云存储场景的加密数据去重方案，
+                支持文件上传、加密存储、重复检测、数据恢复、操作日志
+                与系统设置等功能，并为密钥更新与云端重加密提供原型支撑。
+            </p >
+
+            <div class="actions">
+                <a class="btn btn-primary" href="{{ url_for('login') }}">立即登录</a >
+                <a class="btn btn-secondary" href="#features">查看功能</a >
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-title">核心处理流程</div>
+            <div class="flow">
+                <div class="flow-item">
+                    <div class="num">1</div>
+                    <div>
+                        <strong>文件上传与预处理</strong>
+                        <span>读取文件并计算摘要信息</span>
+                    </div>
+                </div>
+                <div class="flow-item">
+                    <div class="num">2</div>
+                    <div>
+                        <strong>加密与结构构造</strong>
+                        <span>执行 MLE 与 CAONT 变换</span>
+                    </div>
+                </div>
+                <div class="flow-item">
+                    <div class="num">3</div>
+                    <div>
+                        <strong>去重检测</strong>
+                        <span>基于 gathered' 与 remainder 判断重复</span>
+                    </div>
+                </div>
+                <div class="flow-item">
+                    <div class="num">4</div>
+                    <div>
+                        <strong>数据恢复</strong>
+                        <span>结合位置提示恢复原始文件</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="features" class="features">
+        <div class="feature-card">
+            <h3>加密存储</h3>
+            <p>通过消息锁加密与结构化密文处理，在保护文件内容的同时支持后续去重判断。</p >
+        </div>
+        <div class="feature-card">
+            <h3>重复检测</h3>
+            <p>系统基于 gathered' 与 remainder 进行重复性判断，避免相同文件重复占用存储空间。</p >
+        </div>
+        <div class="feature-card">
+            <h3>日志与设置</h3>
+            <p>提供操作日志和个性化设置界面，提高系统可观测性与原型系统完整度。</p >
+        </div>
+    </section>
+</body>
+</html>

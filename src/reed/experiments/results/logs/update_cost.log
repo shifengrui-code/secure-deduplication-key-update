@@ -1,0 +1,18 @@
+[2026-03-16 18:39:15] === Update cost experiment started ===
+[2026-03-16 18:39:15] Running case: case_1_1KB.bin, size=1024 bytes
+[2026-03-16 18:39:15] Result for case_1_1KB.bin: update_ok=True, scdd_total_update_time_ms=12.367, scdd_gathered_reenc_time_ms=0.014, scdd_gathered_enc_bytes=64, naive_total_update_time_ms=2.609, naive_reenc_time_ms=0.011, naive_reenc_bytes=1024
+[2026-03-16 18:39:15] Running case: case_2_4KB.bin, size=4096 bytes
+[2026-03-16 18:39:15] Result for case_2_4KB.bin: update_ok=True, scdd_total_update_time_ms=24.399, scdd_gathered_reenc_time_ms=0.02, scdd_gathered_enc_bytes=64, naive_total_update_time_ms=9.277, naive_reenc_time_ms=0.017, naive_reenc_bytes=4096
+[2026-03-16 18:39:15] Running case: case_3_16KB.bin, size=16384 bytes
+[2026-03-16 18:39:15] Result for case_3_16KB.bin: update_ok=True, scdd_total_update_time_ms=69.606, scdd_gathered_reenc_time_ms=0.031, scdd_gathered_enc_bytes=64, naive_total_update_time_ms=36.655, naive_reenc_time_ms=0.029, naive_reenc_bytes=16384
+[2026-03-16 18:39:15] Running case: case_4_64KB.bin, size=65536 bytes
+[2026-03-16 18:39:16] Result for case_4_64KB.bin: update_ok=True, scdd_total_update_time_ms=258.164, scdd_gathered_reenc_time_ms=0.043, scdd_gathered_enc_bytes=64, naive_total_update_time_ms=146.29, naive_reenc_time_ms=0.038, naive_reenc_bytes=65536
+[2026-03-16 18:39:16] Running case: case_5_256KB.bin, size=262144 bytes
+[2026-03-16 18:39:18] Result for case_5_256KB.bin: update_ok=True, scdd_total_update_time_ms=1005.594, scdd_gathered_reenc_time_ms=0.078, scdd_gathered_enc_bytes=64, naive_total_update_time_ms=582.798, naive_reenc_time_ms=0.076, naive_reenc_bytes=262144
+[2026-03-16 18:39:18] Running case: case_6_1MB.bin, size=1048576 bytes
+[2026-03-16 18:39:27] Result for case_6_1MB.bin: update_ok=True, scdd_total_update_time_ms=4053.858, scdd_gathered_reenc_time_ms=0.085, scdd_gathered_enc_bytes=64, naive_total_update_time_ms=2339.957, naive_reenc_time_ms=0.122, naive_reenc_bytes=1048576
+[2026-03-16 18:39:28] CSV saved to: results\csv\update_cost.csv
+[2026-03-16 18:39:28] Figure saved to: results\figures\update_cost_total_time.png
+[2026-03-16 18:39:28] Figure saved to: results\figures\update_cost_core_reenc_time.png
+[2026-03-16 18:39:28] Figure saved to: results\figures\update_cost_bytes.png
+[2026-03-16 18:39:28] === Update cost experiment finished ===

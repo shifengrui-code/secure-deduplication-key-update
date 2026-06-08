@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8" />
+    <title>用户注册 - 加密去重云存储系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.14) 0, transparent 26%),
+                radial-gradient(circle at 88% 15%, rgba(96, 165, 250, 0.18) 0, transparent 24%),
+                radial-gradient(circle at 82% 88%, rgba(147, 197, 253, 0.16) 0, transparent 26%),
+                linear-gradient(135deg, #eef4ff 0%, #f8fbff 50%, #ffffff 100%);
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45), transparent 75%);
+            pointer-events: none;
+        }
+
+        .page {
+            width: 94vw;
+            max-width: 1500px;
+            min-height: 86vh;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 32px;
+            box-shadow: 0 30px 90px rgba(30, 64, 175, 0.18);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+         }
+
+        .intro {
+            padding: 88px 78px;
+            background: linear-gradient(135deg, #1d4ed8 0%, #60a5fa 100%);
+            color: white;
+            position: relative;
+        }
+
+        .intro::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -90px;
+            bottom: -90px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .intro::after {
+            content: "";
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            left: -40px;
+            top: -40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 13px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro h1 {
+            margin: 0 0 18px;
+            font-size: 34px;
+            line-height: 1.25;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.9;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features {
+            margin-top: 42px;
+            display: grid;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ffffff;
+            opacity: 0.9;
+        }
+
+        .status-grid {
+            margin-top: 34px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .status-card {
+            padding: 14px 12px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .status-card strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .status-card span {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .register-panel {
+            padding: 88px 78px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .register-panel h2 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .subtitle {
+            margin: 0 0 30px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .flash-box {
+            margin-bottom: 20px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            font-size: 14px;
+        }
+
+        .flash-box ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s ease;
+            background: #f9fafb;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+
+        .hint {
+            margin-top: -8px;
+            margin-bottom: 16px;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 12px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+        }
+
+        .links {
+            margin-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            margin-top: 34px;
+            font-size: 12px;
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        @media (max-width: 820px) {
+            body {
+                overflow: auto;
+            }
+
+            .page {
+                grid-template-columns: 1fr;
+                margin: 18px;
+            }
+
+            .intro {
+                padding: 88px 78px;
+            }
+
+            .register-panel {
+                padding: 88px 78px;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="intro">
+            <div class="badge">Create Your Account</div>
+            <h1>创建系统账户<br>进入加密去重平台</h1>
+            <p>
+                注册后可使用文件上传、加密存储、去重检测、下载恢复、
+                操作日志与系统设置等功能，体验完整的云存储原型系统流程。
+            </p >
+
+            <div class="features">
+                <div class="feature">
+                    <span class="dot"></span>
+                    <span>独立用户空间与文件记录</span>
+                </div>
+                <div class="feature">
+                    <span class="dot"></span>
+                    <span>支持重复文件检测与对象复用</span>
+                </div>
+                <div class="feature">
+                    <span class="dot"></span>
+                    <span>记录关键操作日志，便于追踪</span>
+                </div>
+            </div>
+
+            <div class="status-grid">
+                <div class="status-card">
+                    <strong>User</strong>
+                    <span>用户管理</span>
+                </div>
+                <div class="status-card">
+                    <strong>Dedup</strong>
+                    <span>去重检测</span>
+                </div>
+                <div class="status-card">
+                    <strong>Log</strong>
+                    <span>操作追踪</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="register-panel">
+            <h2>用户注册</h2>
+            <p class="subtitle">创建账户后即可进入系统控制台</p >
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="flash-box">
+                    <ul>
+                      {% for message in messages %}
+                        <li>{{ message }}</li>
+                      {% endfor %}
+                    </ul>
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form method="post">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input
+                        id="username"
+                        type="text"
+                        name="username"
+                        placeholder="请输入用户名"
+                        autocomplete="username"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input
+                        id="password"
+                        type="password"
+                        name="password"
+                        placeholder="请输入密码"
+                        autocomplete="new-password"
+                        required
+                    />
+                </div>
+
+                <p class="hint">建议使用便于记忆但不易被猜测的密码。</p >
+
+                <button class="btn" type="submit">创建账户</button>
+            </form>
+
+            <div class="links">
+                <a href=" 'index') }}">返回首页</a >
+                <a href="{{ url_for('login') }}">已有账号？去登录</a >
+            </div>
+
+            <div class="footer-note">
+                Secure Cloud Storage Prototype System
+            </div>
+        </section>
+    </main>
+</body>
+</html>
